@@ -81,9 +81,15 @@ let marks=[];
 function render(){
  const L=S.L,v=L.videos[S.vi],blocks=(L.transcript||[]).map((b,g)=>({...b,g})).filter(b=>(b.video||'news')===v.kind);
  S.lines=[];
- $('#scr').innerHTML=blocks.length?blocks.map(b=>(b.lines||[]).map((x,i)=>{const id=`${b.g}-${i}`;S.lines.push({id,s:secs(x.t)});return`<div class="ln" id="ln-${id}" data-id="${id}" data-s="${secs(x.t)}"><div class="ts">${esc(x.t)}</div><div class="tx"><p class="en" data-line="${id}">${markHtml(x.en||'',marks.filter(m=>m.line===id).map(m=>m.text))}</p><p class="ko">${esc(x.ko||'')}</p></div></div>`}).join('')).join(''):'<p class="msg">이 영상의 스크립트가 없습니다.</p>';
+ $('#scr').innerHTML=blocks.length?blocks.map(b=>{const st=spread(b.lines||[]);return(b.lines||[]).map((x,i)=>{const id=`${b.g}-${i}`,s=st[i];S.lines.push({id,s});return`<div class="ln" id="ln-${id}" data-id="${id}" data-s="${s}"><div class="ts">${esc(x.t)}</div><div class="tx"><p class="en" data-line="${id}">${markHtml(x.en||'',marks.filter(m=>m.line===id).map(m=>m.text))}</p><p class="ko">${esc(x.ko||'')}</p></div></div>`}).join('')}).join(''):'<p class="msg">이 영상의 스크립트가 없습니다.</p>';
  S.cur=-1;dock();
 }
+// lines that share one caption time get start times spread over the gap to the next time, by text length
+function spread(lines){const s=lines.map(x=>secs(x.t)),out=s.slice();let i=0;
+ while(i<s.length){let j=i;while(j+1<s.length&&s[j+1]===s[i])j++;
+  if(j>i){const next=j+1<s.length?s[j+1]:s[i]+4*(j-i+1),len=lines.slice(i,j+1).map(x=>Math.max(1,(x.en||'').length)),tot=len.reduce((a,c)=>a+c,0);let acc=0;
+   for(let k=i;k<=j;k++){out[k]=s[i]+(next-s[i])*acc/tot;acc+=len[k-i]}}
+  i=j+1}return out}
 function markHtml(text,phr){if(!phr.length)return esc(text);const low=text.toLowerCase(),hit=new Array(text.length).fill(false);
  for(const p of phr){const q=p.toLowerCase();let k=low.indexOf(q);while(q&&k>=0){for(let j=k;j<k+q.length;j++)hit[j]=true;k=low.indexOf(q,k+q.length)}}
  let o='',i=0;while(i<text.length){let j=i;while(j<text.length&&hit[j]===hit[i])j++;const s=esc(text.slice(i,j));o+=hit[i]?`<mark>${s}</mark>`:s;i=j}return o}
