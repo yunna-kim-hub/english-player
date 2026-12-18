@@ -1,0 +1,821 @@
+{
+ "date": "2026-12-18",
+ "title": "Salesforce는 Claude Code를 어떻게 쓰나",
+ "videos": [
+  {
+   "kind": "news",
+   "label": "영상 1",
+   "title": "How Salesforce uses Claude Code",
+   "url": "https://www.youtube.com/watch?v=4ZsVR-6YOzs"
+  }
+ ],
+ "transcript": [
+  {
+   "video": "news",
+   "range": "00:00–16:17",
+   "topic": "전체 스크립트 (업로더 자막, 자막 단위)",
+   "lines": [
+    {
+     "t": "00:00",
+     "en": "Every new application or UX you're seeing in Dreamforce all probably had some level of Claude influence there.",
+     "ko": "Dreamforce에서 보시는 새 애플리케이션이나 UX는 아마 전부 어느 정도 Claude의 영향을 받았을 거예요."
+    },
+    {
+     "t": "00:22",
+     "en": "What are some examples of products or features that the team shipped that a year ago, maybe at last Dreamforce, just wouldn't have been possible before Claude Code?",
+     "ko": "1년 전, 그러니까 지난 Dreamforce 때라면 Claude Code 없이는 불가능했을 텐데 팀이 출시한 제품이나 기능의 예가 있나요?"
+    },
+    {
+     "t": "00:31",
+     "en": "I would say many.",
+     "ko": "많다고 할 수 있어요."
+    },
+    {
+     "t": "00:32",
+     "en": "The whole Claudeforce was possible because of headless.",
+     "ko": "Claudeforce 전체가 헤드리스 덕분에 가능했어요."
+    },
+    {
+     "t": "00:35",
+     "en": "As you know, Salesforce has been around for decades. And so not everything has APIs. So we tried to make it all headless.",
+     "ko": "아시다시피 Salesforce는 수십 년 된 회사라 모든 기능에 API가 있진 않아요. 그래서 전부 헤드리스로 만들려고 했죠."
+    },
+    {
+     "t": "00:43",
+     "en": "And it would have been a six month or a year long project to make all our applications headless, going through every single set up page and looking at the APIs. What's the gaps?",
+     "ko": "모든 애플리케이션을 헤드리스로 만드는 건 설정 페이지 하나하나를 살피고 API를 보며 '빠진 게 뭐지?'를 찾는 6개월에서 1년짜리 프로젝트였을 거예요."
+    },
+    {
+     "t": "00:55",
+     "en": "We were able to do it in a matter of weeks and few months.",
+     "ko": "그걸 몇 주, 몇 달 만에 해냈어요."
+    },
+    {
+     "t": "00:57",
+     "en": "And now we are at like 80 - 90% of API coverage for all the clouds.",
+     "ko": "지금은 모든 클라우드에서 API 커버리지가 80~90% 정도예요."
+    },
+    {
+     "t": "01:03",
+     "en": "In a matter of less than a few months with no meetings across the teams.",
+     "ko": "몇 달도 안 돼서, 팀 간 회의 하나 없이요."
+    },
+    {
+     "t": "01:08",
+     "en": "I think that was one of those wow moments.",
+     "ko": "그게 '와' 하는 순간 중 하나였어요."
+    },
+    {
+     "t": "01:12",
+     "en": "Where we’re like, imagine this is not new code, this is preexisting code, for decades to be able to go do that. I think it was pretty amazing.",
+     "ko": "새 코드도 아니고 수십 년 된 기존 코드를 상대로 그걸 해냈다고 생각해 보세요. 정말 놀라웠어요."
+    },
+    {
+     "t": "01:20",
+     "en": "And so on and so forth. I mean, there are so many such examples.",
+     "ko": "그 밖에도 많아요. 그런 예가 정말 많아요."
+    },
+    {
+     "t": "01:23",
+     "en": "Every new application or UX you're seeing in Dreamforce, all probably had some level of Claude influence there.",
+     "ko": "Dreamforce에서 보시는 새 애플리케이션이나 UX는 아마 전부 어느 정도 Claude의 영향을 받았을 거예요."
+    },
+    {
+     "t": "01:31",
+     "en": "Is this how you guys think about ROI?",
+     "ko": "ROI도 이런 식으로 생각하시나요?"
+    },
+    {
+     "t": "01:33",
+     "en": "I'm hearing you have a project and now you can build it much faster. You have a project and now it takes less people.",
+     "ko": "들어 보니 프로젝트를 훨씬 빨리 만들 수 있고, 더 적은 인원으로 할 수 있다는 거네요."
+    },
+    {
+     "t": "01:40",
+     "en": "So your team just has way more throughput. How else are you guys thinking about ROI?",
+     "ko": "팀의 처리량이 훨씬 늘어난 거죠. ROI를 또 어떻게 생각하세요?"
+    },
+    {
+     "t": "01:45",
+     "en": "Yeah, from coding perspective, this was a tough thing. We were debating what does that ROI mean? How do I know it's better? More?",
+     "ko": "코딩 관점에선 어려운 문제였어요. ROI가 뭘 뜻하는지, 더 나아졌는지, 더 많아졌는지 어떻게 아는지 논쟁했죠."
+    },
+    {
+     "t": "01:52",
+     "en": "It can't just be lines of code because then people, you can just keep adding lots of comments.",
+     "ko": "코드 줄 수만 볼 순 없어요. 그러면 주석만 계속 추가할 수도 있으니까요."
+    },
+    {
+     "t": "01:56",
+     "en": "We work with Stanford researchers to create this thing called an effective output.",
+     "ko": "스탠퍼드 연구진과 함께 '유효 산출량'이라는 걸 만들었어요."
+    },
+    {
+     "t": "01:59",
+     "en": "It's a score that tries to say, what is this code that's being generated? How good is it? How effective is it?",
+     "ko": "생성되는 코드가 무엇이고, 얼마나 좋고, 얼마나 효과적인지를 나타내려는 점수예요."
+    },
+    {
+     "t": "02:07",
+     "en": "So it will give a low score if it's just making some simple changes or adding comments or a higher score, if it's actually changing logic or creating new things.",
+     "ko": "간단한 수정이나 주석 추가면 낮은 점수를, 실제로 로직을 바꾸거나 새로운 걸 만들면 높은 점수를 줘요."
+    },
+    {
+     "t": "02:16",
+     "en": "And that has been extremely helpful for us because we are able to look at, okay, has that changed using AI?",
+     "ko": "그게 정말 큰 도움이 됐어요. AI를 쓰고 나서 그게 달라졌는지 볼 수 있으니까요."
+    },
+    {
+     "t": "02:23",
+     "en": "And also then dollar per effective output, we're able to actually see measurably, okay, what are we doing? Are we moving the needle?",
+     "ko": "또 유효 산출량당 비용으로, 우리가 뭘 하고 있는지, 실제로 의미 있는 변화를 만들고 있는지 측정할 수 있어요."
+    },
+    {
+     "t": "02:31",
+     "en": "And that's grown 2x for us. Which has been pretty substantial.",
+     "ko": "그게 두 배로 늘었어요. 꽤 상당한 수치죠."
+    },
+    {
+     "t": "02:36",
+     "en": "And now we're trying to figure out what's the right metric for all the other functions. How do we measure it? Ok, they got better. What does that better mean?",
+     "ko": "이제 다른 모든 부서에 맞는 지표가 뭔지 찾고 있어요. 어떻게 측정하지? 나아졌다면 그 '나아졌다'는 게 뭘까?"
+    },
+    {
+     "t": "02:44",
+     "en": "Did they close more things?",
+     "ko": "더 많이 처리했나?"
+    },
+    {
+     "t": "02:45",
+     "en": "Did they have more sort of case volume they were able to handle?",
+     "ko": "더 많은 건수를 소화할 수 있었나?"
+    },
+    {
+     "t": "02:49",
+     "en": "Every function we're trying to go look at that metric that would make sense for that function. And then doing the before and the after to see the ROI.",
+     "ko": "부서마다 그 부서에 맞는 지표를 찾고, 전후를 비교해 ROI를 보려 해요."
+    },
+    {
+     "t": "02:58",
+     "en": "The before and after, kind of introducing agents or making some change to the workflow? Making changes to the org.",
+     "ko": "전후라는 건 에이전트 도입이나 업무 흐름 변화 전후요? 조직을 바꾸기 전후요."
+    },
+    {
+     "t": "03:03",
+     "en": "And then we also know what they're using, how much they're consuming from token perspective.",
+     "ko": "그리고 무엇을 쓰는지, 토큰을 얼마나 소비하는지도 알아요."
+    },
+    {
+     "t": "03:08",
+     "en": "And then we're looking at the before and the after to see okay, is there a material difference? If not, why? Right. Is it because you're using it wrong? Or is it just not the right tool for the job? What is it?",
+     "ko": "그래서 전후를 비교해 실질적 차이가 있는지 봐요. 없다면 왜일까? 잘못 쓰고 있어서인지, 그 일에 맞는 도구가 아니어서인지요."
+    },
+    {
+     "t": "03:18",
+     "en": "Walk me through how Salesforce uses Claude Code and how you've scaled it up over the last year.",
+     "ko": "Salesforce가 Claude Code를 어떻게 쓰고 지난 1년간 어떻게 확대했는지 설명해 주세요."
+    },
+    {
+     "t": "03:24",
+     "en": "We use pretty much Claude Code for all our PLC, I mean, SDLC sort of life cycles. People did a lot of stuff.",
+     "ko": "사실상 모든 소프트웨어 개발 생애주기(SDLC)에 Claude Code를 써요. 사람들이 정말 많은 걸 했어요."
+    },
+    {
+     "t": "03:32",
+     "en": "And then we started bringing in more, structure around it.",
+     "ko": "그리고 거기에 체계를 더 갖추기 시작했죠."
+    },
+    {
+     "t": "03:35",
+     "en": "One of the big things we did working with you folks as well, is to really create the maturity curve, the agent maturity curve, because what we found was",
+     "ko": "여러분과 함께 한 큰 일 중 하나가 '에이전트 성숙도 곡선'을 만든 거예요. 왜냐하면 알고 보니"
+    },
+    {
+     "t": "03:43",
+     "en": "people were still, even after all that push, people were using it to do very low level tasks, not really jumping the chasm and making the agents work for them.",
+     "ko": "그렇게 밀어붙였는데도 사람들이 여전히 아주 낮은 수준의 작업에만 쓰고, 간극을 뛰어넘어 에이전트가 자기 대신 일하게 하지는 못하고 있었거든요."
+    },
+    {
+     "t": "03:52",
+     "en": "In a matter of a month or two, we were able to push a gigantic amount of our engineers from just doing basic things to like P3 and P4.",
+     "ko": "한두 달 만에 엄청나게 많은 엔지니어를 기초 수준에서 P3, P4 수준으로 끌어올렸어요."
+    },
+    {
+     "t": "04:01",
+     "en": "Which is really using agents and an agentic way of doing coding.",
+     "ko": "에이전트를 제대로 쓰는, 에이전트 방식의 코딩이죠."
+    },
+    {
+     "t": "04:05",
+     "en": "I think that was pretty dramatic across all our stacks. We could clearly see the output go up to 2x.",
+     "ko": "모든 기술 스택에서 꽤 극적이었어요. 산출량이 두 배로 오르는 게 분명히 보였어요."
+    },
+    {
+     "t": "04:12",
+     "en": "And with quality being higher, it's not like 2x more bugs or 2x more issues.",
+     "ko": "품질도 더 높아서, 버그나 문제가 두 배가 된 것도 아니에요."
+    },
+    {
+     "t": "04:16",
+     "en": "What are the steps in this hierarchy, how does this work?",
+     "ko": "이 단계 구조는 어떻게 되어 있고, 어떻게 작동하나요?"
+    },
+    {
+     "t": "04:21",
+     "en": "How does an engineer move from the first rung to the second rung? You have just simple utterances.",
+     "ko": "엔지니어가 첫 단계에서 둘째 단계로 어떻게 올라가나요? 처음엔 단순한 지시 문장만 있어요."
+    },
+    {
+     "t": "04:27",
+     "en": "That's where everyone just starts, simple utterances in Claude Code go do this. But they don't know what good looks like. They're not expressing what good looks like.",
+     "ko": "다들 거기서 시작해요. Claude Code에 '이거 해' 하는 단순한 문장이죠. 하지만 좋은 결과가 어떤 모습인지 모르고, 그걸 표현하지도 않아요."
+    },
+    {
+     "t": "04:34",
+     "en": "And then, it kind of handles some of the simpler tasks.",
+     "ko": "그래도 단순한 작업은 어느 정도 처리해요."
+    },
+    {
+     "t": "04:38",
+     "en": "But as they get into more long horizon stuff, they have a longer horizon question, they'll find that, it doesn't deliver.",
+     "ko": "하지만 더 오래 걸리는 장기 과제로 들어가면 결과가 안 나온다는 걸 알게 돼요."
+    },
+    {
+     "t": "04:46",
+     "en": "because they didn't express what good or bad look like in the utterance.",
+     "ko": "지시 문장에 좋고 나쁜 게 어떤 모습인지 표현하지 않았으니까요."
+    },
+    {
+     "t": "04:49",
+     "en": "They didn't build a comprehensive plan, like doing all these behaviors.",
+     "ko": "이런 행동들을 다 포함한 종합 계획도 세우지 않았고요."
+    },
+    {
+     "t": "04:52",
+     "en": "And so these steps are kind of, what should you think about?",
+     "ko": "그래서 이 단계들은 '무엇을 생각해야 하나'에 관한 거예요."
+    },
+    {
+     "t": "04:55",
+     "en": "And then it moves into teams and sub agents and how you should let the harness help you orchestrate decomposition of parallel work and,",
+     "ko": "그다음은 팀과 하위 에이전트, 그리고 하네스가 병렬 작업 분해를 조율하도록 맡기는 법이고,"
+    },
+    {
+     "t": "05:02",
+     "en": "manage work trees and really, crank up the parallelism and then it kind of ends with autonomy and automation.",
+     "ko": "워크트리를 관리하고 병렬성을 크게 높인 뒤, 마지막은 자율과 자동화예요."
+    },
+    {
+     "t": "05:10",
+     "en": "Where you're driving all of these agents in these work, managing these workflows across SDLC tasks.",
+     "ko": "SDLC 전반의 작업에서 이 모든 에이전트를 움직이고 업무 흐름을 관리하는 단계죠."
+    },
+    {
+     "t": "05:16",
+     "en": "This is test failure happens in CI/CD, then an agent will pick that up and fix the test failure, for whatever reason that was.",
+     "ko": "예를 들어 CI/CD에서 테스트가 실패하면 에이전트가 그걸 맡아 원인이 뭐든 고쳐요."
+    },
+    {
+     "t": "05:24",
+     "en": "And then, another one will pick up the code review and merge that change.",
+     "ko": "그러면 또 다른 에이전트가 코드 리뷰를 맡아 그 변경을 병합하고요."
+    },
+    {
+     "t": "05:27",
+     "en": "So like, you know, all these different types of tasks and automation.",
+     "ko": "이런 온갖 종류의 작업과 자동화요."
+    },
+    {
+     "t": "05:30",
+     "en": "We started with, I've started with everyone in the very beginning.",
+     "ko": "처음엔 모두가 맨 아래에서 시작했어요."
+    },
+    {
+     "t": "05:34",
+     "en": "But now we have thousands of people in this kind of autonomous mode, I think our bigger challenge was also enablement.",
+     "ko": "지금은 수천 명이 이런 자율 모드로 일해요. 더 큰 과제는 역량 지원이었던 것 같아요."
+    },
+    {
+     "t": "05:40",
+     "en": "So explaining that concept of how getting to P3’s or P4, it's not a zero sum game.",
+     "ko": "P3, P4로 가는 게 제로섬 게임이 아니라는 개념을 설명하는 거요."
+    },
+    {
+     "t": "05:46",
+     "en": "It's truly like you're moving into a new realm of how you use agents.",
+     "ko": "에이전트를 쓰는 완전히 새로운 영역으로 들어가는 거예요."
+    },
+    {
+     "t": "05:50",
+     "en": "I think that was a big enablement thing as well and learning for everybody. How did you approach that? Inspiration and real data. Yeah. Yeah.",
+     "ko": "그게 큰 역량 지원 과제였고 모두에게 배움이었어요. 어떻게 접근했나요? 영감과 실제 데이터요."
+    },
+    {
+     "t": "05:57",
+     "en": "Lots of people demoing how they, this is how I work.",
+     "ko": "많은 사람이 '나는 이렇게 일해'라며 시연했어요."
+    },
+    {
+     "t": "05:59",
+     "en": "I'm going to solve a problem and I'll solve it live.",
+     "ko": "'문제를 하나 풀 건데 실시간으로 풀게요' 하고요."
+    },
+    {
+     "t": "06:02",
+     "en": "And just being very, very open and having a bunch of different people show their version of that.",
+     "ko": "아주 개방적으로, 여러 사람이 각자 자기 방식을 보여 줬어요."
+    },
+    {
+     "t": "06:07",
+     "en": "And also every cloud ended up having some sort of an innovation that they created using sort of agents that would have taken them months, which they could do in a few weeks.",
+     "ko": "또 모든 클라우드 조직이 에이전트로 몇 달 걸렸을 혁신을 몇 주 만에 만들어 냈어요."
+    },
+    {
+     "t": "06:17",
+     "en": "And these are real shipping products that you would sort of be announcing at Dreamforce.",
+     "ko": "Dreamforce에서 발표할 실제 출시 제품들이에요."
+    },
+    {
+     "t": "06:21",
+     "en": "I think that also helped a lot for people to see that, oh, actually, this thing works. It actually is helpful and it can make a difference.",
+     "ko": "그것도 사람들이 '아, 이거 진짜 되네, 도움이 되고 차이를 만드네'라고 깨닫는 데 큰 도움이 됐어요."
+    },
+    {
+     "t": "06:29",
+     "en": "One of the architects in our team, she said, normally it would take me several days if I have to understand some new code, because I have to talk to 3 or 4 different teams.",
+     "ko": "우리 팀의 한 아키텍트는, 새 코드를 이해하려면 서너 팀과 얘기해야 해서 보통 며칠이 걸린다고 했어요."
+    },
+    {
+     "t": "06:39",
+     "en": "So just the fact that it eliminated the meetings to understand someone else's code was just huge for them.",
+     "ko": "남의 코드를 이해하기 위한 회의가 없어진 것만으로도 그들에겐 엄청났어요."
+    },
+    {
+     "t": "06:45",
+     "en": "And then the second thing that was more organic also, that really made people spend an enormous time in incidents or sort of",
+     "ko": "두 번째로 더 자연스럽게 생긴 건, 사람들이 장애 대응에 엄청난 시간을 쓰던"
+    },
+    {
+     "t": "06:53",
+     "en": "existing management and having these agents really give them the right information I think that was another huge groundswell.",
+     "ko": "기존 관리 업무에서 에이전트가 정확한 정보를 주게 된 거예요. 그게 또 하나의 큰 흐름이었어요."
+    },
+    {
+     "t": "07:01",
+     "en": "Every team has now their own incident resolving agents.",
+     "ko": "이제 모든 팀이 자체 장애 해결 에이전트를 갖고 있어요."
+    },
+    {
+     "t": "07:04",
+     "en": "I saw, going through a Slack thread where there was an incident, the outer service got paged, wherever the requests landed.",
+     "ko": "장애가 난 슬랙 스레드를 봤는데, 요청이 들어온 바깥쪽 서비스 담당자에게 호출이 갔어요."
+    },
+    {
+     "t": "07:09",
+     "en": "But it was actually one of the inner services that had the issue.",
+     "ko": "그런데 실제로 문제는 안쪽 서비스 중 하나에 있었죠."
+    },
+    {
+     "t": "07:12",
+     "en": "The agent just said, here's the root cause, and here's the team and I have raised a page for them. We'll just transfer it over.",
+     "ko": "에이전트가 '근본 원인은 이거고, 담당 팀은 여기고, 그 팀에 호출을 올렸어요. 넘기겠습니다'라고 했어요."
+    },
+    {
+     "t": "07:19",
+     "en": "And then this is the POC just Slack them.",
+     "ko": "'담당자는 이 사람이니 슬랙으로 연락하세요'라고요."
+    },
+    {
+     "t": "07:22",
+     "en": "Imagine nine teams would have been woken up, by the way. It said, nope go to the other one. That is magical, right? As an engineer you're like wow.",
+     "ko": "아홉 팀이 한밤중에 깼을 수도 있었는데, '아니, 저쪽으로 가세요'라고 한 거예요. 마법 같죠? 엔지니어로선 '와' 소리가 나요."
+    },
+    {
+     "t": "07:30",
+     "en": "So are you just telling everyone, hey, come up with cool ideas, post demos in whatever channel?",
+     "ko": "그럼 모두에게 '멋진 아이디어 내고 아무 채널에나 데모 올려'라고 하는 건가요?"
+    },
+    {
+     "t": "07:36",
+     "en": "The expert suite was just an idea of how do we take all the skills that they're producing and share them? That was the original idea. What's a marketplace?",
+     "ko": "전문가 모음(expert suite)은 사람들이 만드는 스킬을 어떻게 모아 공유할까라는 아이디어였어요. 그게 원래 생각이었죠. 마켓플레이스란 뭘까?"
+    },
+    {
+     "t": "07:44",
+     "en": "Can we do evals for these to show their effectiveness?",
+     "ko": "이것들의 효과를 보여 주는 평가를 할 수 있을까?"
+    },
+    {
+     "t": "07:47",
+     "en": "Can we do an online eval to replay the sessions with or without, maybe having Claude suggest improvements to the skills",
+     "ko": "스킬이 있을 때와 없을 때로 세션을 재생하는 온라인 평가를 하고, Claude가 스킬 개선안을 제안하게 해서"
+    },
+    {
+     "t": "07:55",
+     "en": "to make it more token efficient or arrive to the conclusion faster. Whatever the change might be.",
+     "ko": "토큰을 더 아끼거나 더 빨리 결론에 이르게 할 수 있을까? 어떤 변화든요."
+    },
+    {
+     "t": "08:02",
+     "en": "And it kind of just built into this, uber skill marketplace where we can show that the skills that are being shared actually have real value on outcomes.",
+     "ko": "그게 공유되는 스킬이 실제 결과에 진짜 가치가 있음을 보여 주는 거대한 스킬 마켓플레이스로 발전했어요."
+    },
+    {
+     "t": "08:12",
+     "en": "It’s part of our engineering harness in a way we can, kind of visualize, not just the coding tasks that we're doing, but you know, what is the different parts of the STLC that we're automating?",
+     "ko": "이건 우리 엔지니어링 하네스의 일부라서, 코딩 작업뿐 아니라 개발 생애주기의 어떤 부분을 자동화하고 있는지 시각화할 수 있어요."
+    },
+    {
+     "t": "08:22",
+     "en": "How do we design workflows?",
+     "ko": "업무 흐름을 어떻게 설계할지도요."
+    },
+    {
+     "t": "08:25",
+     "en": "And it allowed us to do the hierarchy thing because there are skills that are the shared sort of, overall team, overall engineering level,",
+     "ko": "또 계층 구조를 만들 수 있었어요. 전체 팀, 전체 엔지니어링 수준에서 공유되는 스킬이 있고,"
+    },
+    {
+     "t": "08:33",
+     "en": "there are things at the team level, the smaller scrum team level, all of that stuff as well. We have thousands of repos.",
+     "ko": "팀 수준, 더 작은 스크럼 팀 수준의 것도 있어요. 저장소가 수천 개거든요."
+    },
+    {
+     "t": "08:38",
+     "en": "And if you want to democratize the, you know, fixing a bug anywhere in the codebase, you have to know, okay, I'm going to go",
+     "ko": "코드베이스 어디서든 누구나 버그를 고칠 수 있게 하려면, '어떤"
+    },
+    {
+     "t": "08:46",
+     "en": "pick up these repos and this the API surface area I want to target.",
+     "ko": "저장소를 골라 어떤 API 영역을 다룰지' 알아야 해요."
+    },
+    {
+     "t": "08:50",
+     "en": "So like, how do I, what workflow do I use to actually address that code base I've never worked in before and then produce a quality PR.",
+     "ko": "한 번도 작업해 본 적 없는 코드베이스를 다루고 품질 좋은 PR을 내려면 어떤 업무 흐름을 써야 할까요."
+    },
+    {
+     "t": "08:59",
+     "en": "So you're letting the innovation happen bottoms up. Then as you see it start to work you help it scale. Yes.",
+     "ko": "그러니까 혁신이 아래에서 위로 일어나게 두고, 효과가 보이기 시작하면 확대를 돕는 거네요. 네."
+    },
+    {
+     "t": "09:07",
+     "en": "What are the guardrails that you need to add?",
+     "ko": "어떤 안전장치를 더해야 하나요?"
+    },
+    {
+     "t": "09:10",
+     "en": "Yeah, maybe the most important to mention that we have to look at is quality.",
+     "ko": "가장 중요하게 봐야 할 건 품질이에요."
+    },
+    {
+     "t": "09:12",
+     "en": "Taking a more scientific approach to, evaluating the capability and its usefulness in the different contexts.",
+     "ko": "여러 맥락에서 능력과 유용성을 더 과학적으로 평가하는 거죠."
+    },
+    {
+     "t": "09:19",
+     "en": "Just having a conversation as people.",
+     "ko": "사람 대 사람으로 대화도 하고요."
+    },
+    {
+     "t": "09:23",
+     "en": "And try to understand what they're trying to achieve and what the value proposition, they think, they have?",
+     "ko": "무엇을 이루려는지, 어떤 가치가 있다고 생각하는지 이해하려 해요."
+    },
+    {
+     "t": "09:28",
+     "en": "And as they sort of share it out, make sure that that's actually being achieved by other developers.",
+     "ko": "그리고 그걸 공유할 때 다른 개발자들도 실제로 그 효과를 얻는지 확인해요."
+    },
+    {
+     "t": "09:34",
+     "en": "This becomes really acute because just in the last several months since we've sort of pushed for going faster, better.",
+     "ko": "이게 정말 절실해진 건, 지난 몇 달간 더 빠르고 더 좋게 하자고 밀어붙인 뒤로"
+    },
+    {
+     "t": "09:42",
+     "en": "We've almost doubled our code volume.",
+     "ko": "코드 양이 거의 두 배가 됐거든요."
+    },
+    {
+     "t": "09:45",
+     "en": "The risk we always said was, okay, does that mean there'll be 2x more bugs? 2x more cases? Thankfully, we found out that wasn't tracking.",
+     "ko": "늘 걱정한 위험은 '그럼 버그도 두 배, 문의 건수도 두 배가 될까?'였는데, 다행히 그렇게 따라가지 않았어요."
+    },
+    {
+     "t": "09:53",
+     "en": "Meaning that was much, much lower.",
+     "ko": "훨씬, 훨씬 낮았다는 뜻이죠."
+    },
+    {
+     "t": "09:57",
+     "en": "So we are, on the average, actually less sort of bugs per code that's being generated while our code volume has spiked.",
+     "ko": "코드 양은 급증했는데, 평균적으로 생성된 코드당 버그는 오히려 줄었어요."
+    },
+    {
+     "t": "10:04",
+     "en": "And that was because of all the guardrails, Ricky is saying, making sure there is checks and balances, in terms of what people do,",
+     "ko": "그건 Ricky가 말한 안전장치들 덕분이에요. 사람들이 하는 일에 견제와 균형이 있게 하고,"
+    },
+    {
+     "t": "10:11",
+     "en": "making sure that all the traditional sort of mechanisms, as sort of new mechanisms, holds true in terms of the quality of the code.",
+     "ko": "기존 방식이든 새 방식이든 코드 품질 기준이 그대로 지켜지게 한 거죠."
+    },
+    {
+     "t": "10:18",
+     "en": "For anyone listening to this that wants to repeat this exercise, how do they do it?",
+     "ko": "이걸 듣고 똑같이 해 보고 싶은 분들은 어떻게 하면 되나요?"
+    },
+    {
+     "t": "10:23",
+     "en": "Are you just going through commits and labeling, was this a bug? Was this a bug? How do you make this quantitative in this way?",
+     "ko": "커밋을 하나하나 보며 '이건 버그였나?' 라벨을 붙이나요? 어떻게 이렇게 정량화하죠?"
+    },
+    {
+     "t": "10:29",
+     "en": "Everything's already all labeled, and everyone uses the same sort of, standard SDLC practice. So they do use the ticket system. Everything is labeled consistently.",
+     "ko": "이미 전부 라벨이 붙어 있어요. 모두가 같은 표준 개발 절차를 쓰고 티켓 시스템을 쓰니까 일관되게 라벨링돼 있죠."
+    },
+    {
+     "t": "10:38",
+     "en": "So there's a fairly well curated data set that we can start with. And then, that's all linked out to the PR’s.",
+     "ko": "그래서 출발점이 될 꽤 잘 정리된 데이터 세트가 있고, 전부 PR과 연결돼 있어요."
+    },
+    {
+     "t": "10:46",
+     "en": "That's another big thing that Richard and team have created is really a benchmark eval set.",
+     "ko": "Richard와 팀이 만든 또 하나의 큰 성과가 벤치마크 평가 세트예요."
+    },
+    {
+     "t": "10:51",
+     "en": "Now let's say somebody wants to try new skills or maybe wants to try a new model.",
+     "ko": "예를 들어 누가 새 스킬이나 새 모델을 써 보고 싶다고 해요."
+    },
+    {
+     "t": "10:57",
+     "en": "Like, we want to go try it out and say, hey what's the ROI for the model?",
+     "ko": "써 보고 '이 모델의 ROI는 얼마지?' 묻고 싶은 거죠."
+    },
+    {
+     "t": "10:59",
+     "en": "So we are able to now simulate with all of these how would that model work? What should the cost be? Is it better? Is it worse?",
+     "ko": "이제 이것들로 그 모델이 어떻게 작동할지, 비용은 얼마일지, 더 나은지 나쁜지 시뮬레이션할 수 있어요."
+    },
+    {
+     "t": "11:07",
+     "en": "And that's been very, very helpful for us. And what frontier did that model change unlock. What can we now get out of this model?",
+     "ko": "그게 정말 큰 도움이 됐어요. 모델이 바뀌면서 어떤 새 영역이 열렸는지, 이 모델로 이제 뭘 얻을 수 있는지도요."
+    },
+    {
+     "t": "11:13",
+     "en": "All the short and long horizon tasks across the PDLC that we have created benchmarks for, we just replay them. Plus the new thing we've added is the fail to fail.",
+     "ko": "제품 개발 생애주기 전반의 단기·장기 과제로 만든 벤치마크를 그냥 다시 돌려요. 그리고 새로 추가한 게 '계속 실패한 과제' 모음이에요."
+    },
+    {
+     "t": "11:22",
+     "en": "So like, what tasks have models consistently failed at?",
+     "ko": "모델들이 계속 실패해 온 과제가 뭔지요."
+    },
+    {
+     "t": "11:28",
+     "en": "The long horizon ones. So that when we see them passing, we're like, hey, that's the reason we should pick up this model, there's a bunch of things we can now do to capture those capabilities.",
+     "ko": "장기 과제들이요. 그걸 통과하는 걸 보면 '바로 이게 이 모델을 채택할 이유야, 이제 이 능력으로 할 수 있는 게 많아' 하는 거죠."
+    },
+    {
+     "t": "11:37",
+     "en": "Richard, you had a quote that, autonomy without validation is confidence theater.",
+     "ko": "Richard, '검증 없는 자율은 자신감 연극'이라고 말씀하신 적이 있죠."
+    },
+    {
+     "t": "11:42",
+     "en": "What proof of work do you make an agent show before you believe in it?",
+     "ko": "에이전트를 믿기 전에 어떤 작업 증거를 보여 달라고 하나요?"
+    },
+    {
+     "t": "11:50",
+     "en": "And is it the same for coding and non-coding?",
+     "ko": "코딩과 비코딩 작업에서 같은가요?"
+    },
+    {
+     "t": "11:53",
+     "en": "I try to find some objective criteria by which we can measure the task that I've given it. This is what bad looks like. This is what good looks like.",
+     "ko": "제가 맡긴 작업을 잴 수 있는 객관적 기준을 찾으려 해요. 나쁜 결과는 이렇고, 좋은 결과는 이렇다는 거죠."
+    },
+    {
+     "t": "12:01",
+     "en": "And so bad would be a negative test case. So like, did you break anything else?",
+     "ko": "나쁜 쪽은 부정 테스트 케이스예요. 다른 걸 망가뜨리진 않았나?"
+    },
+    {
+     "t": "12:07",
+     "en": "Did you add fields to an existing entity when I asked you to go create a new schema? Did you touch anything in an existing schema?",
+     "ko": "새 스키마를 만들라고 했는데 기존 엔터티에 필드를 추가했나? 기존 스키마를 건드렸나?"
+    },
+    {
+     "t": "12:13",
+     "en": "Just looking for just, objectively gradable criteria, that I would normally look for.",
+     "ko": "제가 평소 확인할 법한, 객관적으로 채점할 수 있는 기준을 찾는 거예요."
+    },
+    {
+     "t": "12:18",
+     "en": "So like, what features exist in the output that are indicative of quality and or indicative of a failure?",
+     "ko": "결과물에 품질을 나타내는 특징, 또는 실패를 나타내는 특징이 뭐가 있는지요."
+    },
+    {
+     "t": "12:26",
+     "en": "Then instead of just asking an agent to go and review itself, it's like, did you go find the features?",
+     "ko": "그래서 에이전트에게 그냥 스스로 검토하라고 하지 않고, '그 특징들을 찾았어?'라고 물어요."
+    },
+    {
+     "t": "12:31",
+     "en": "Show me the evidence of the features, show me the evidence of the negative features. So just show the sources. Yeah. Show your work.",
+     "ko": "그 특징의 증거를 보여 주고, 부정적 특징의 증거도 보여 줘. 출처를 보여 줘. 네, 풀이 과정을 보여 달라는 거죠."
+    },
+    {
+     "t": "12:39",
+     "en": "Build a matrix of all the features that you found, and then we'll go into the details of it. If not, go back. How do you decide what size task to give an agent?",
+     "ko": "찾은 특징을 전부 표로 만들면 세부를 보고, 아니면 다시 하게 해요. 에이전트에게 줄 작업 크기는 어떻게 정하나요?"
+    },
+    {
+     "t": "12:47",
+     "en": "You have a bunch of tickets, let’s say you're doing story points, there's 1 point, 2 points, whatever.",
+     "ko": "티켓이 많고, 스토리 포인트로 1점, 2점 이런 식으로 나눈다고 해 보죠."
+    },
+    {
+     "t": "12:52",
+     "en": "As the model gets more intelligent, how do you decide what's the right altitude? What's the right size task?",
+     "ko": "모델이 똑똑해질수록 적절한 수준, 적절한 작업 크기는 어떻게 정하나요?"
+    },
+    {
+     "t": "12:57",
+     "en": "More story points is usually better, because I feel like the amount of work that you have to put into a very small task might not be worth it.",
+     "ko": "보통은 스토리 포인트가 클수록 좋아요. 아주 작은 작업에 들이는 수고는 그만한 가치가 없을 수 있거든요."
+    },
+    {
+     "t": "13:06",
+     "en": "So it would be cutting a much larger set of features altogether.",
+     "ko": "그래서 훨씬 큰 기능 묶음을 통째로 잘라 주는 거죠."
+    },
+    {
+     "t": "13:10",
+     "en": "And then having the model or the harness, you know, figure out how to decompose, working with the model, decompose that into smaller, isolated tasks and for execution.",
+     "ko": "그리고 모델이나 하네스가 모델과 함께 그걸 실행용 작고 독립된 작업으로 나누는 법을 알아내게 해요."
+    },
+    {
+     "t": "13:19",
+     "en": "But anything that's going to take a few minutes, in my mind, is a quick interactive session.",
+     "ko": "몇 분이면 끝날 일은 제 생각엔 짧은 대화형 세션으로 해요."
+    },
+    {
+     "t": "13:23",
+     "en": "And everything else, I just try to accumulate into a big chunk of work.",
+     "ko": "나머지는 큰 작업 덩어리로 모으려고 해요."
+    },
+    {
+     "t": "13:29",
+     "en": "As humans, we've been trying to decompose all these tasks.",
+     "ko": "사람들은 그동안 이런 작업을 다 쪼개려고 했어요."
+    },
+    {
+     "t": "13:33",
+     "en": "Like go build this big feature and really coming down to, Oh, do one, two, three story point units and I'll go execute that.",
+     "ko": "이 큰 기능을 만들라고 하면 1, 2, 3 스토리 포인트 단위로 나눠 실행하는 식이었죠."
+    },
+    {
+     "t": "13:40",
+     "en": "But if you have a team of agents working for you, it can do the decomposition. We don't need to do all that decomposition for them.",
+     "ko": "하지만 에이전트 팀이 일해 준다면 그들이 분해를 할 수 있어요. 우리가 다 쪼개 줄 필요가 없어요."
+    },
+    {
+     "t": "13:48",
+     "en": "The better the plan upfront the more output you're going to get, the better output you're going to get. What was your biggest mistake rolling out Claude?",
+     "ko": "처음 계획이 좋을수록 결과가 더 많고 더 좋아져요. Claude를 도입하면서 가장 큰 실수는 뭐였나요?"
+    },
+    {
+     "t": "13:56",
+     "en": "Over the last few months, over the last year, what's the one thing that you got wrong? Use the right model for the right task. That gives you the right ROI for the right price.",
+     "ko": "지난 몇 달, 지난 1년간 잘못한 한 가지는? 작업에 맞는 모델을 쓰는 거예요. 그래야 적정한 가격에 적정한 ROI가 나와요."
+    },
+    {
+     "t": "14:03",
+     "en": "The length and the complexity of the task. Right.",
+     "ko": "작업의 길이와 복잡도요. 그렇죠."
+    },
+    {
+     "t": "14:06",
+     "en": "Because we saw people just using it to go generate regular files that they don't need a heavy duty model for that.",
+     "ko": "사람들이 고성능 모델이 필요 없는 평범한 파일을 만드는 데 그걸 쓰는 걸 봤거든요."
+    },
+    {
+     "t": "14:14",
+     "en": "So length and the complexity of the task is how we look at it.",
+     "ko": "그래서 작업의 길이와 복잡도로 판단해요."
+    },
+    {
+     "t": "14:18",
+     "en": "What are some examples of a Fable problem versus a Sonnet problem?",
+     "ko": "Fable이 필요한 문제와 Sonnet으로 충분한 문제의 예를 들어 주시겠어요?"
+    },
+    {
+     "t": "14:23",
+     "en": "There was a bug that we were aware of in one of our products. We could not find it. We could not find the root cause.",
+     "ko": "한 제품에 알고 있던 버그가 있었는데, 찾을 수가 없었어요. 근본 원인을 못 찾았죠."
+    },
+    {
+     "t": "14:31",
+     "en": "I think there were a couple attempts at an investigation just to find and fix the issue.",
+     "ko": "문제를 찾아 고치려고 조사를 몇 번 시도했었어요."
+    },
+    {
+     "t": "14:35",
+     "en": "And we deployed Opus on this and we had it debug the code, make changes, compile it and debug and try to find it.",
+     "ko": "그래서 Opus를 투입해 코드를 디버깅하고, 수정하고, 컴파일하고, 다시 디버깅하며 찾게 했어요."
+    },
+    {
+     "t": "14:44",
+     "en": "And then after 24 hours, it found it and it came up with a proposed fix.",
+     "ko": "24시간 뒤 그걸 찾아냈고 수정안을 제시했어요."
+    },
+    {
+     "t": "14:47",
+     "en": "Now I think the validation part of this is the most important part, because it's a pretty critical piece of business software for many of our customers.",
+     "ko": "여기서 가장 중요한 건 검증이라고 생각해요. 많은 고객에게 꽤 핵심적인 비즈니스 소프트웨어거든요."
+    },
+    {
+     "t": "14:55",
+     "en": "And so getting a wrong answer here would impact financials or whatever else.",
+     "ko": "여기서 틀린 답을 내면 재무나 다른 것에 영향을 줄 수 있어요."
+    },
+    {
+     "t": "14:59",
+     "en": "So it was a small bug, we just don't want to have the fix turn into a big bug. And one equally as hard to find and fix.",
+     "ko": "작은 버그였는데, 그 수정이 큰 버그로, 그것도 똑같이 찾고 고치기 어려운 버그로 변하는 건 원치 않았죠."
+    },
+    {
+     "t": "15:05",
+     "en": "I think that's a great example of where this, of a long horizon task that is suitable for a very large model.",
+     "ko": "아주 큰 모델에 적합한 장기 과제의 좋은 예라고 생각해요."
+    },
+    {
+     "t": "15:13",
+     "en": "Richard, what's your one piece of advice to engineers that might be listening? And MK what's your one piece of advice to CTOs?",
+     "ko": "Richard, 듣고 있을 엔지니어들에게 조언 하나 해 주시겠어요? MK는 CTO들에게 조언 하나요."
+    },
+    {
+     "t": "15:20",
+     "en": "Be bold would be my advice.",
+     "ko": "제 조언은 '과감해지라'예요."
+    },
+    {
+     "t": "15:23",
+     "en": "And it's important for us to you need to think about moving from a system of engagement to a system of agency.",
+     "ko": "그리고 '참여의 시스템'에서 '행위 주체의 시스템'으로 옮겨 가는 걸 생각해야 해요."
+    },
+    {
+     "t": "15:31",
+     "en": "Because you got to let innovation happen. It can't just be top down.",
+     "ko": "혁신이 일어나게 둬야 하거든요. 위에서 아래로만은 안 돼요."
+    },
+    {
+     "t": "15:35",
+     "en": "It has to be both top down and bottom up with the right guardrails.",
+     "ko": "적절한 안전장치를 갖추고 위에서 아래로, 아래에서 위로 둘 다 이뤄져야 해요."
+    },
+    {
+     "t": "15:38",
+     "en": "And I think that is a big thing and create that learning environment where people can share. I think those will be the big things I would advice.",
+     "ko": "그리고 사람들이 공유할 수 있는 학습 환경을 만드는 것. 그게 제가 드릴 큰 조언이에요."
+    },
+    {
+     "t": "15:44",
+     "en": "I found that I've always created a backlog of things I want to get to, and I can burn down that backlog very, very rapidly.",
+     "ko": "저는 늘 하고 싶은 일의 밀린 목록이 있었는데, 그걸 아주 빠르게 해치울 수 있게 됐어요."
+    },
+    {
+     "t": "15:52",
+     "en": "Even if I need to go meet with the team, what have they done? What changes have been made in the code base?",
+     "ko": "팀을 만나기 전에도, 그들이 뭘 했는지, 코드베이스에 어떤 변경이 있었는지 알아볼 수 있고요."
+    },
+    {
+     "t": "15:56",
+     "en": "I can just do so many things that I never thought were really possible. Dig in deep.",
+     "ko": "가능하다고 생각지 못한 일을 정말 많이 할 수 있어요. 깊이 파고드세요."
+    },
+    {
+     "t": "16:02",
+     "en": "There's just a lot of discovery here and there's a lot of learning, and there's a lot of fun to be had in this process.",
+     "ko": "이 과정엔 발견도, 배움도, 재미도 많아요."
+    },
+    {
+     "t": "16:09",
+     "en": "Thank you guys so much. Thank you. Thanks for having us.",
+     "ko": "정말 감사합니다. 감사합니다. 불러 주셔서 고마워요."
+    }
+   ]
+  }
+ ]
+}
